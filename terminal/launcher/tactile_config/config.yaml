@@ -1,0 +1,24 @@
+thumb_tip:
+  enable: True
+  config: /etc/xela/thumb.ini
+  ip: 192.168.11.26
+  port: 5000
+
+index_tip:
+  enable: True
+  config: /etc/xela/index.ini
+  ip: 192.168.11.26
+  port: 5050
+
+middle_tip:
+  enable: True
+  config: /etc/xela/middle.ini
+  ip: 192.168.11.26
+  port: 5100
+
+ring_tip:
+  enable: True
+  config: /etc/xela/ring.ini
+  ip: 192.168.11.26
+  port: 5150
+

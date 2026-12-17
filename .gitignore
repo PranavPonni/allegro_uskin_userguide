@@ -1,0 +1,33 @@
+# --- recordings, logs and the state of one PC: never in git ---------------------
+/data/
+/logs/
+/log.txt
+/config/gui_settings.yaml
+/config/poses.json
+/config/xela_backups/
+
+# --- build outputs (./scripts/build_all.sh makes them again) --------------------
+/ros_ws/build/
+/ros_ws/devel/
+/ros_ws/logs/
+/ros_ws/.catkin_tools/
+/manus_ros2_ws/build/
+/manus_ros2_ws/install/
+/manus_ros2_ws/log/
+__pycache__/
+*.py[cod]
+
+# --- vendor libraries: over GitHub's 100 MB limit, or not ours to publish.
+#     ./scripts/fetch_vendor_libs.sh puts them back after a clone.
+*.so
+
+# --- the XELA programs write their logs next to themselves
+/ros_ws/src/xela_package/xela_suite_linux/*.log
+
+# --- commercial font files that somebody dropped in (see the README.txt there);
+#     the two open fonts in bundled/ belong to the GUI
+/app/web/fonts/*
+!/app/web/fonts/README.txt
+!/app/web/fonts/bundled/
+
+.vscode/

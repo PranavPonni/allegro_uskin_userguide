@@ -1,0 +1,126 @@
+# =============================================================================
+#  Allegro Hand + XELA uSkin fingertips + Manus glove  --  system configuration
+# =============================================================================
+#  This file describes the lab set-up.  It mirrors the two launcher
+#  configuration files
+#      terminal/launcher/allegro_config/config.yaml
+#      terminal/launcher/tactile_config/config.yaml
+#  and adds the settings of the GUI.
+#
+#  * Edit it by hand with any text editor, then press "Read system.yaml again" on the Settings
+#    page (or restart the GUI).
+#  * The GUI NEVER rewrites this file.  Whatever you change on the Settings
+#    page is stored in  config/gui_settings.yaml  and overrides the values
+#    below.  Delete that file to come back to exactly what is written here.
+#  * In practice (simulation) mode the overrides live in
+#    data/_simulation/gui_settings.yaml, so practising never changes the
+#    settings of the real system.
+#  Every key is explained in docs/09_REFERENCE.md.
+# =============================================================================
+
+# ----------------------------------------------------------------------------
+# The hand   (launcher: allegro_config/config.yaml -> allegro_hand)
+# ----------------------------------------------------------------------------
+hand:
+  side: left            # left | right.  The lab's hand is "left".  (The old lab manual PDF
+                        # says HAND:=right - that was the old ~/catkin_ws set-up.)
+  controller: grasp     # grasp | pd | velsat | torque.  The GUI buttons (Home, Ready,
+                        # Grasp ...) need "grasp" (= allegro_node_grasp, BHand library).
+  num: 0                # hand number -> topics /allegroHand_0/...
+  rviz: false           # true = also open RViz (roslaunch VISUALIZE:=true).  The
+                        # GUI has its own 3-D view, so false is enough here.
+  # The launcher config also has "slidebar" (roslaunch JSP_GUI:=true, the ROS slider
+  # window).  The GUI always starts the controller WITHOUT it: that window sends joint
+  # commands from its first second, so the hand would move as soon as the controller
+  # starts and E-STOP could not keep the motors off.  Use the sliders of the Hand page.
+
+  # Ring-finger corrections written in the launcher config.  They are passed to
+  # roslaunch exactly like allegro_launch.py does - but the launch file
+  # no longer forwards them to the driver, so today
+  # they have NO effect.  Read docs/08_KNOWN_ISSUES.md before touching them.
+  joint_11_position_direction: 1
+  joint_11_motor_direction: -1
+  joint_9_position_offset: 0.059648843
+  joint_10_position_offset: 0.025297500
+  joint_11_position_offset: 1.724046840
+  ring_flexion_zero_on_start: false
+
+# ----------------------------------------------------------------------------
+# The fingertip sensors   (launcher: tactile_config/config.yaml)
+# ----------------------------------------------------------------------------
+tactile:
+  ip: 192.168.11.26     # address the launcher gives to xela_server / xela_service
+  ip_mode: auto         # auto      = use "ip" if this PC really has that address today,
+                        #             otherwise "localhost" (the PC gets its 192.168.11.x
+                        #             addresses by DHCP, they change - see KNOWN_ISSUES)
+                        # config    = always use "ip" (exactly as written)
+                        # localhost = always 127.0.0.1
+  expected_model: uSCu  # the curved fingertip sensor: 30 taxels.  xela_conf writes
+  expected_taxels: 30   # "uSPa44" (it does not know uSCu); the GUI corrects that.
+  launch_stagger_sec: 3 # pause between the four publishers (launcher: 3 s)
+  can_bitrate: 1000000  # sudo ip link set canN type can bitrate 1000000 restart-ms 100
+  can_restart_ms: 100
+  sensors:
+    #        ROS namespace   TCP port     CAN interface   sensor file (rewritten by xela_conf)
+    thumb:  {enable: true, ns: thumb_tip,  port: 5000, channel: can0, config: /etc/xela/thumb.ini}
+    index:  {enable: true, ns: index_tip,  port: 5050, channel: can1, config: /etc/xela/index.ini}
+    middle: {enable: true, ns: middle_tip, port: 5100, channel: can2, config: /etc/xela/middle.ini}
+    ring:   {enable: true, ns: ring_tip,   port: 5150, channel: can3, config: /etc/xela/ring.ini}
+
+# ----------------------------------------------------------------------------
+# Manus glove and teleoperation
+# ----------------------------------------------------------------------------
+manus:
+  topic: /manus_glove_0        # glove topic the teleoperation listens to
+  side_filter: Left            # Left | Right | "" - gloves of the other side are ignored
+  connection_mode: integrated  # integrated (USB dongle on this PC) | local | remote
+  host_ip: ""                  # MANUS Core host, only for "remote"
+  host_discovery_seconds: 5
+  auto_pair: true
+  teleop_script: manusallegro.py   # one of terminal/script/*manusallegro*.py
+  teleop_args: ""                  # e.g. "index-middle" for 2manusallegro.py
+
+# ----------------------------------------------------------------------------
+# Data collection   (same numbers as manus_datacollection.py)
+# ----------------------------------------------------------------------------
+recorder:
+  data_root: data              # folder for the datasets (relative to this bundle)
+  dataset: my_first_task       # <data_root>/<dataset>/episode0, episode1, ...
+  mode: manus                  # manus  = glove teleoperation (records glove angles too)
+                               # jog    = hand driven with the GUI sliders
+                               # direct = direct teaching, you move the fingers by hand
+  max_timestep: 200            # the episode is kept automatically at this length
+  ctrl_freq: 10.0              # timesteps per second
+  camera_device: 0             # /dev/video0
+  camera_enabled: true         # record video at all (both cameras)
+  camera2_device: 2            # /dev/video2, the second camera -> episode_video2.mp4
+  camera2_enabled: true        # false = work with the first camera only
+  video_fps: 20
+  video_width: 640
+  video_height: 480
+  command_timeout: 0.5         # s; abort if the joint command is older than this
+  require_all_sensors: true    # refuse to start an episode while a sensor is dead
+  global_hotkeys: false        # true = s / y / n work even when the GUI window is not
+                               # in front (like the terminal script; they then also react
+                               # while you type in another window!)
+  extra_data_roots: []         # more folders for the Data page, read-only there: ["~/old_recordings"]
+
+# ----------------------------------------------------------------------------
+# Manual joint control (sliders)
+# ----------------------------------------------------------------------------
+jog:
+  max_speed: 0.8               # rad/s - the sliders never move a joint faster
+  publish_rate: 100            # Hz of /allegroHand_0/joint_cmd while joint control is on
+
+# ----------------------------------------------------------------------------
+# The GUI itself
+# ----------------------------------------------------------------------------
+#  The GUI is a web page served by this PC for this PC only (address 127.0.0.1).
+#  It cannot be opened from another computer; that is on purpose.
+gui:
+  port: 8765                   # http://127.0.0.1:8765  (./start_gui.sh --port N overrides it)
+  browser: auto                # auto    = own Chrome/Chromium window, else the default browser
+                               # chrome  = the same as auto
+                               # default = a tab in the default browser
+                               # none    = open nothing, only print the link
+  telemetry_hz: 30             # refresh rate of the live pictures

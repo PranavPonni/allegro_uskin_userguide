@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allegro uSkin</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/app.css">
+<link rel="stylesheet" href="/static/fonts.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <a class="brand" href="#/home" title="Home">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.25"/><path d="M12 5.2a6.8 6.8 0 0 1 6.8 6.8M12 18.8A6.8 6.8 0 0 1 5.2 12"/><circle class="core" cx="12" cy="12" r="2.3"/></svg>
+      <b>Allegro<i>/</i>uSkin</b><span class="mode" id="modeTag"></span>
+    </a>
+    <nav id="nav" aria-label="Pages"></nav>
+    <div class="chips" id="chips"></div>
+    <a class="iconbtn" id="helpBtn" href="#/guide" title="Guide" aria-label="Guide">?</a>
+    <button id="estop" title="Motors off now. Also stops the teleoperation and the joint sliders. Key: Esc"><span>E-STOP</span><kbd>Esc</kbd></button>
+  </header>
+
+  <main id="main">
+    <div id="tabs" class="hide"></div>
+    <div id="view"></div>
+  </main>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+<div id="modal" role="dialog" aria-modal="true"></div>
+<aside id="drawer" aria-label="Program log"></aside>
+<div id="offline"><div class="box">
+  <h2>Connection lost</h2>
+  <p class="muted">The GUI was closed. Everything it started was stopped with it.</p>
+  <pre class="term"><span class="ps">$ </span>./start_gui.sh</pre>
+</div></div>
+
+<script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

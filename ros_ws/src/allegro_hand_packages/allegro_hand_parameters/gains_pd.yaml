@@ -1,0 +1,42 @@
+# Gains for the Proportional-Derivative Joint Space Controller
+# included with the Allegro Hand ROS Package.
+# P and D gains for each of the 16 joints.
+
+# proportial
+gains_pd:
+ p:
+  j00: 2000.0
+  j01: 3400.0
+  j02: 2200.0
+  j03: 1000.0
+  j10: 1000.0
+  j11: 3400.0
+  j12: 4200.0
+  j13: 1000.0
+  j20: 1000.0
+  j21: 3400.0
+  j22: 4200.0
+  j23: 1000.0
+  j30: 4000.0
+  j31: 2600.0
+  j32: 3000.0
+  j33: 1800.0
+  
+#derivative
+ d:
+  j00: 0.025
+  j01: 0.025
+  j02: 0.025
+  j03: 0.025
+  j10: 0.025
+  j11: 0.025
+  j12: 0.025
+  j13: 0.025
+  j20: 0.025
+  j21: 0.025
+  j22: 0.025
+  j23: 0.025
+  j30: 0.025
+  j31: 0.025
+  j32: 0.025
+  j33: 0.025   
